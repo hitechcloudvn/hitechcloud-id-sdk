@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud ID (OAuth 2.0 / OpenID Connect). Async (Tokio 
 
 ```toml
 [dependencies]
-hitechcloud-id = "0.1"
+hitechcloud-id = "0.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
