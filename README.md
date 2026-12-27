@@ -33,17 +33,17 @@ Packages are built and attached to every [GitHub release](https://github.com/hit
 
 | Language | Install |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-id-sdk/releases/download/v0.2.0/hitechcloud-id-0.2.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-id @ git+https://github.com/hitechcloudvn/hitechcloud-id-sdk@v0.2.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-id-sdk/go@v0.2.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-id-sdk/releases/download/v0.2.1/hitechcloud-id-0.2.1.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-id @ git+https://github.com/hitechcloudvn/hitechcloud-id-sdk@v0.2.1#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-id-sdk/go@v0.2.1` |
 | PHP 8.1+ | `composer require hitechcloud/id-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/id-sdk)) |
-| Java 17+ | download `hitechcloud-id-0.2.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-id:0.2.0` once published) |
-| C# / .NET 8 | download `HiTechCloud.Id.0.2.0.nupkg` from the release (`dotnet add package HiTechCloud.Id` once published) |
-| Ruby 3.1+ | `gem "hitechcloud-id", git: "https://github.com/hitechcloudvn/hitechcloud-id-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | download `hitechcloud-id-0.2.1.jar` from the release (Maven `vn.hitechcloud:hitechcloud-id:0.2.1` once published) |
+| C# / .NET 8 | download `HiTechCloud.Id.0.2.1.nupkg` from the release (`dotnet add package HiTechCloud.Id` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-id", git: "https://github.com/hitechcloudvn/hitechcloud-id-sdk", tag: "v0.2.1", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-id` ([crates.io](https://crates.io/crates/hitechcloud-id)) |
-| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-id-kotlin:0.2.0")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
-| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-id-sdk.git", from: "0.2.0")`, product `HiTechCloudId` |
-| Dart 3.3+ / Flutter | `hitechcloud_id: {git: {url: https://github.com/hitechcloudvn/hitechcloud-id-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_id` once on pub.dev) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-id-kotlin:0.2.1")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-id-sdk.git", from: "0.2.1")`, product `HiTechCloudId` |
+| Dart 3.3+ / Flutter | `hitechcloud_id: {git: {url: https://github.com/hitechcloudvn/hitechcloud-id-sdk.git, path: dart, ref: v0.2.1}}` (`dart pub add hitechcloud_id` once on pub.dev) |
 
 ## Quick start
 

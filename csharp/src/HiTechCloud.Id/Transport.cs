@@ -77,7 +77,7 @@ namespace HiTechCloud.Id
         /// <summary>Environment variable for the API secret.</summary>
         public const string EnvSecret = "HITECHCLOUD_ID_SECRET";
         /// <summary>SDK version.</summary>
-        public const string Version = "0.2.0";
+        public const string Version = "0.2.1";
         /// <summary>Default User-Agent.</summary>
         public const string DefaultUserAgent = "hitechcloud-id-dotnet/" + Version;
 
