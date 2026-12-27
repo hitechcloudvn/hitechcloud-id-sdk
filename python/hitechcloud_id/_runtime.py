@@ -21,7 +21,7 @@ DEFAULT_BASE_URL = "https://iam.hitechcloud.vn/api/v1/sso/oauth2"
 ENV_URL = "HITECHCLOUD_ID_URL"
 ENV_KEY = "HITECHCLOUD_ID_KEY"
 ENV_SECRET = "HITECHCLOUD_ID_SECRET"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 USER_AGENT = f"hitechcloud-id-python/{VERSION}"
 RETRYABLE_STATUS = frozenset({429, 502, 503, 504})
 
