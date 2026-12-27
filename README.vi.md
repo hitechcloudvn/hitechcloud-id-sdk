@@ -7,7 +7,7 @@
 
 HiTechCloud ID là máy chủ OAuth 2.0 / OpenID Connect của hệ sinh thái HiTechCloud: Authorization Code + PKCE (bắt buộc S256), refresh token, client credentials (service account), luồng thiết bị, đăng ký client động, userinfo, introspect và thu hồi.
 
-Bộ SDK chính thức cho **HiTechCloud ID (OAuth 2.0 / OpenID Connect)** bằng 8 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. Gồm 11 endpoint trong 5 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
+Bộ SDK chính thức cho **HiTechCloud ID (OAuth 2.0 / OpenID Connect)** bằng 11 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. Gồm 11 endpoint trong 5 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
 
 | | |
 |---|---|
@@ -27,18 +27,21 @@ Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu c
 
 ## Cài đặt
 
-Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-id-sdk/releases); gói PHP có trên Packagist, crate Rust có trên crates.io; việc đăng lên npm, PyPI, Maven Central, NuGet, RubyGems đã chuẩn bị sẵn và sẽ bật khi có token registry.
+Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-id-sdk/releases); gói PHP có trên Packagist, crate Rust có trên crates.io, gói Kotlin có trên GitHub Packages, gói Swift dùng thẳng qua tag git; việc đăng lên npm, PyPI, Maven Central, NuGet, RubyGems, pub.dev đã chuẩn bị sẵn và sẽ bật khi có tài khoản/token registry.
 
 | Ngôn ngữ | Cài đặt |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-id-sdk/releases/download/v0.1.0/hitechcloud-id-0.1.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-id @ git+https://github.com/hitechcloudvn/hitechcloud-id-sdk@v0.1.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-id-sdk/go@v0.1.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-id-sdk/releases/download/v0.2.0/hitechcloud-id-0.2.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-id @ git+https://github.com/hitechcloudvn/hitechcloud-id-sdk@v0.2.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-id-sdk/go@v0.2.0` |
 | PHP 8.1+ | `composer require hitechcloud/id-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/id-sdk)) |
-| Java 17+ | tải `hitechcloud-id-0.1.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-id:0.1.0` khi đã đăng) |
-| C# / .NET 8 | tải `HiTechCloud.Id.0.1.0.nupkg` trong release (`dotnet add package HiTechCloud.Id` khi đã đăng) |
-| Ruby 3.1+ | `gem "hitechcloud-id", git: "https://github.com/hitechcloudvn/hitechcloud-id-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | tải `hitechcloud-id-0.2.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-id:0.2.0` khi đã đăng) |
+| C# / .NET 8 | tải `HiTechCloud.Id.0.2.0.nupkg` trong release (`dotnet add package HiTechCloud.Id` khi đã đăng) |
+| Ruby 3.1+ | `gem "hitechcloud-id", git: "https://github.com/hitechcloudvn/hitechcloud-id-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-id` ([crates.io](https://crates.io/crates/hitechcloud-id)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-id-kotlin:0.2.0")` từ GitHub Packages ([cấu hình](kotlin/README.md#install); Maven Central khi đã đăng) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-id-sdk.git", from: "0.2.0")`, product `HiTechCloudId` |
+| Dart 3.3+ / Flutter | `hitechcloud_id: {git: {url: https://github.com/hitechcloudvn/hitechcloud-id-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_id` khi đã lên pub.dev) |
 
 Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
 

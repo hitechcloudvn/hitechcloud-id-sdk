@@ -1,6 +1,6 @@
 # HiTechCloud ID (OAuth 2.0 / OpenID Connect) — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-id:0.1.0` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-id:0.2.0` (Java 17+).
 
 ```java
 IdClient client = ClientOptions.builder()
