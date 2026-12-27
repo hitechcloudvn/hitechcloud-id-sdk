@@ -1,0 +1,482 @@
+{
+  "key": "id",
+  "title": "HiTechCloud ID (OAuth 2.0 / OpenID Connect)",
+  "summary_en": "HiTechCloud ID is the OAuth 2.0 / OpenID Connect provider of the HiTechCloud ecosystem: Authorization Code + PKCE (S256 mandatory), refresh tokens, client credentials (service accounts), device flow, dynamic client registration, userinfo, introspection and revocation.",
+  "summary_vi": "HiTechCloud ID là máy chủ OAuth 2.0 / OpenID Connect của hệ sinh thái HiTechCloud: Authorization Code + PKCE (bắt buộc S256), refresh token, client credentials (service account), luồng thiết bị, đăng ký client động, userinfo, introspect và thu hồi.",
+  "products": [],
+  "portal": "https://iam.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/hitechcloud-id/tong-quan",
+  "issuer": "https://iam.hitechcloud.vn",
+  "base_url": "https://iam.hitechcloud.vn/api/v1/sso/oauth2",
+  "env_prefix": "HITECHCLOUD_ID",
+  "auth": {
+    "type": "none",
+    "key_hint": "client_id / client_secret của ứng dụng đăng ký trên HiTechCloud ID",
+    "env": {
+      "HITECHCLOUD_ID_KEY": "client_id",
+      "HITECHCLOUD_ID_SECRET": "client_secret (tuỳ chọn)",
+      "HITECHCLOUD_ID_URL": "issuer"
+    }
+  },
+  "oidc": {
+    "scopes_supported": [
+      "openid",
+      "profile",
+      "email",
+      "roles",
+      "groups",
+      "offline_access"
+    ],
+    "claims_supported": [
+      "sub",
+      "email",
+      "email_verified",
+      "name",
+      "given_name",
+      "family_name",
+      "roles",
+      "groups",
+      "permissions"
+    ],
+    "id_token_signing_alg_values_supported": [
+      "RS256",
+      "HS256"
+    ],
+    "grant_types_supported": [
+      "authorization_code",
+      "refresh_token",
+      "client_credentials",
+      "urn:ietf:params:oauth:grant-type:device_code"
+    ],
+    "token_endpoint_auth_methods_supported": [
+      "client_secret_post",
+      "none",
+      "tls_client_auth",
+      "self_signed_tls_client_auth"
+    ],
+    "code_challenge_methods_supported": [
+      "S256"
+    ],
+    "end_session_endpoint": "https://iam.hitechcloud.vn/api/v1/sso/logout",
+    "device_verification_uri": "https://iam.hitechcloud.vn/oauth/device"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\":\"<oauth_error_code>\",\"error_description\":\"…\"} (RFC 6749/7591), ví dụ invalid_token, invalid_client, unsupported_grant_type, authorization_pending, slow_down, invalid_client_metadata",
+  "endpoints": [
+    {
+      "id": "getOpenidConfiguration",
+      "group": "discovery",
+      "method": "GET",
+      "path": "/.well-known/openid-configuration",
+      "summary_en": "OIDC discovery document.",
+      "summary_vi": "Tài liệu discovery OIDC.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth": "none"
+    },
+    {
+      "id": "getJwks",
+      "group": "discovery",
+      "method": "GET",
+      "path": "/.well-known/jwks.json",
+      "summary_en": "JSON Web Key Set (RS256) to verify id_token/JWT.",
+      "summary_vi": "Bộ khoá JWKS (RS256) để xác minh id_token.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth": "none"
+    },
+    {
+      "id": "exchangeAuthorizationCode",
+      "group": "token",
+      "method": "POST",
+      "path": "/token",
+      "summary_en": "Exchange authorization code (grant_type=authorization_code).",
+      "summary_vi": "Đổi code lấy token (grant_type=authorization_code).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "grant_type",
+          "type": "string",
+          "required": true,
+          "description": "authorization_code"
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "redirect_uri",
+          "type": "string",
+          "required": true,
+          "description": "Must match authorize"
+        },
+        {
+          "name": "code_verifier",
+          "type": "string",
+          "required": true,
+          "description": "PKCE verifier"
+        },
+        {
+          "name": "client_id",
+          "type": "string",
+          "required": true,
+          "description": "OAuth client id"
+        },
+        {
+          "name": "client_secret",
+          "type": "string",
+          "required": false,
+          "description": "Confidential clients only (client_secret_post, in body; HTTP Basic NOT accepted)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "content_types": [
+        "application/x-www-form-urlencoded",
+        "application/json"
+      ],
+      "auth": "client"
+    },
+    {
+      "id": "refreshToken",
+      "group": "token",
+      "method": "POST",
+      "path": "/token",
+      "summary_en": "Refresh tokens (grant_type=refresh_token, rotating).",
+      "summary_vi": "Làm mới token (grant_type=refresh_token).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "grant_type",
+          "type": "string",
+          "required": true,
+          "description": "refresh_token"
+        },
+        {
+          "name": "refresh_token",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "client_id",
+          "type": "string",
+          "required": true,
+          "description": "OAuth client id"
+        },
+        {
+          "name": "client_secret",
+          "type": "string",
+          "required": false,
+          "description": "Confidential clients only (client_secret_post, in body; HTTP Basic NOT accepted)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "content_types": [
+        "application/x-www-form-urlencoded",
+        "application/json"
+      ],
+      "auth": "client"
+    },
+    {
+      "id": "clientCredentialsToken",
+      "group": "token",
+      "method": "POST",
+      "path": "/token",
+      "summary_en": "Machine token for a service account (grant_type=client_credentials).",
+      "summary_vi": "Token máy cho service account (grant_type=client_credentials).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "grant_type",
+          "type": "string",
+          "required": true,
+          "description": "client_credentials"
+        },
+        {
+          "name": "client_id",
+          "type": "string",
+          "required": true,
+          "description": "Service account key id"
+        },
+        {
+          "name": "client_secret",
+          "type": "string",
+          "required": true,
+          "description": "Service account secret"
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "description": "Space-separated"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "content_types": [
+        "application/x-www-form-urlencoded",
+        "application/json"
+      ],
+      "auth": "client"
+    },
+    {
+      "id": "deviceCodeToken",
+      "group": "token",
+      "method": "POST",
+      "path": "/token",
+      "summary_en": "Poll device flow (grant_type=urn:ietf:params:oauth:grant-type:device_code); authorization_pending / slow_down while waiting.",
+      "summary_vi": "Hỏi kết quả luồng thiết bị; trả authorization_pending / slow_down khi chưa xong.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "grant_type",
+          "type": "string",
+          "required": true,
+          "description": "urn:ietf:params:oauth:grant-type:device_code"
+        },
+        {
+          "name": "device_code",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "client_id",
+          "type": "string",
+          "required": true,
+          "description": "OAuth client id"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "content_types": [
+        "application/x-www-form-urlencoded",
+        "application/json"
+      ],
+      "auth": "client"
+    },
+    {
+      "id": "getUserinfo",
+      "group": "userinfo",
+      "method": "GET",
+      "path": "/userinfo",
+      "summary_en": "OIDC UserInfo for the access token (Bearer).",
+      "summary_vi": "Thông tin người dùng theo access token (Bearer).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth": "bearer_access_token"
+    },
+    {
+      "id": "introspectToken",
+      "group": "token",
+      "method": "POST",
+      "path": "/introspect",
+      "summary_en": "RFC 7662 token introspection (client authentication required).",
+      "summary_vi": "Kiểm tra token RFC 7662 (cần xác thực client).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "token",
+          "type": "string",
+          "required": true,
+          "description": "Access or refresh token"
+        },
+        {
+          "name": "client_id",
+          "type": "string",
+          "required": true,
+          "description": "OAuth client id"
+        },
+        {
+          "name": "client_secret",
+          "type": "string",
+          "required": false,
+          "description": "Confidential clients only (client_secret_post, in body; HTTP Basic NOT accepted)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "content_types": [
+        "application/x-www-form-urlencoded",
+        "application/json"
+      ],
+      "auth": "client"
+    },
+    {
+      "id": "revokeToken",
+      "group": "token",
+      "method": "POST",
+      "path": "/revoke",
+      "summary_en": "RFC 7009 revoke access/refresh token of this client.",
+      "summary_vi": "Thu hồi token RFC 7009 của chính client.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "token",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "token_type_hint",
+          "type": "string",
+          "required": false,
+          "description": "access_token|refresh_token"
+        },
+        {
+          "name": "client_id",
+          "type": "string",
+          "required": true,
+          "description": "OAuth client id"
+        },
+        {
+          "name": "client_secret",
+          "type": "string",
+          "required": false,
+          "description": "Confidential clients only (client_secret_post, in body; HTTP Basic NOT accepted)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "content_types": [
+        "application/x-www-form-urlencoded",
+        "application/json"
+      ],
+      "auth": "client"
+    },
+    {
+      "id": "registerClient",
+      "group": "registration",
+      "method": "POST",
+      "path": "/register",
+      "summary_en": "RFC 7591 dynamic registration of a PUBLIC client (token_endpoint_auth_method none only; no secret issued). Rate-limited 10/60 s.",
+      "summary_vi": "Đăng ký động RFC 7591 client công khai (chỉ none, không cấp secret). Giới hạn 10 lượt/60 s.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "client_name",
+          "type": "string",
+          "required": true,
+          "description": "≤ 100 chars; reserved brand names rejected"
+        },
+        {
+          "name": "redirect_uris",
+          "type": "array",
+          "required": true,
+          "description": "Redirect URIs"
+        },
+        {
+          "name": "grant_types",
+          "type": "array",
+          "required": false,
+          "description": "authorization_code (default), refresh_token, urn:ietf:params:oauth:grant-type:device_code"
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "description": "Default openid; must be inside grantable catalog"
+        },
+        {
+          "name": "token_endpoint_auth_method",
+          "type": "string",
+          "required": false,
+          "description": "none (only)"
+        },
+        {
+          "name": "logo_uri",
+          "type": "string",
+          "required": false,
+          "description": "https URL ≤ 500 chars"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "content_types": [
+        "application/json",
+        "application/x-www-form-urlencoded"
+      ],
+      "auth": "none"
+    },
+    {
+      "id": "deviceAuthorization",
+      "group": "device",
+      "method": "POST",
+      "path": "/device_authorization",
+      "summary_en": "RFC 8628 start device/CLI login: returns device_code, user_code (XXXX-XXXX), verification_uri, expires_in (600 s default), interval (5 s default).",
+      "summary_vi": "Bắt đầu đăng nhập thiết bị/CLI RFC 8628: trả device_code, user_code (XXXX-XXXX), verification_uri, expires_in (mặc định 600 s), interval (mặc định 5 s).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "required": true,
+          "description": "OAuth client id"
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "content_types": [
+        "application/x-www-form-urlencoded",
+        "application/json"
+      ],
+      "auth": "client"
+    }
+  ],
+  "webhook": null,
+  "rate_limits_en": "Per-IP throttles per endpoint (e.g. /register 10 per 60 s); 429 on excess.",
+  "rate_limits_vi": "Giới hạn theo IP từng endpoint (ví dụ /register 10 lượt/60 s); vượt trả 429.",
+  "sandbox": false,
+  "sdk_omitted": [
+    "authorize"
+  ]
+}
