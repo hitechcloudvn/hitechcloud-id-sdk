@@ -1,29 +1,31 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="SDK HiTechCloud ID: Đăng nhập bằng HiTechCloud ID qua OAuth 2.0 và OpenID Connect, từ 11 ngôn ngữ"></p>
 
-# SDK HiTechCloud ID (OAuth 2.0 / OpenID Connect)
+# SDK HiTechCloud ID
+
+[English](README.md) · **Tiếng Việt**
+
+Bộ thư viện cho HiTechCloud ID, máy chủ OAuth 2.0 và OpenID Connect của các sản phẩm HiTechCloud. Dành cho ứng dụng web, công cụ dòng lệnh và dịch vụ cần người dùng đăng nhập hoặc token máy. Bạn cần đăng ký client; luồng authorization code bắt buộc có PKCE S256.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-id-sdk-vi.pptx), [PDF](docs/presentation/hitechcloud-id-sdk-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Các luồng dùng được: Authorization code; Tài khoản dịch vụ; Luồng thiết bị; Kiểm tra và thu hồi; Một API, 11 ngôn ngữ; Client không giữ khoá"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Chuyển hướng → Người dùng đồng ý → Đổi mã → Đọc hồ sơ"></p>
+
+## Thông tin nhanh
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-id-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-id-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-HiTechCloud ID là máy chủ OAuth 2.0 / OpenID Connect của hệ sinh thái HiTechCloud: Authorization Code + PKCE (bắt buộc S256), refresh token, client credentials (service account), luồng thiết bị, đăng ký client động, userinfo, introspect và thu hồi.
-
-Bộ SDK chính thức cho **HiTechCloud ID (OAuth 2.0 / OpenID Connect)** bằng 11 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. Gồm 11 endpoint trong 5 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
-
-| | |
-|---|---|
+| Mục | Giá trị |
+| --- | --- |
 | URL gốc của API | `https://iam.hitechcloud.vn/api/v1/sso/oauth2` |
-| Xác thực | Không cần (endpoint công khai) |
+| Xác thực | Client ID trong thân form, kèm secret hoặc PKCE; SDK không giữ khoá |
 | Cổng quản lý (tạo khoá, cấu hình) | <https://iam.hitechcloud.vn> |
 | Tài liệu | <https://developers.hitechcloud.vn/hitechcloud-id/tong-quan> |
 | Package Laravel | [hitechcloudvn/hitechcloud-id-laravel](https://github.com/hitechcloudvn/hitechcloud-id-laravel) |
-
-## Cấu hình
-
-| Biến môi trường | Ý nghĩa |
-|---|---|
-| `HITECHCLOUD_ID_URL` | URL gốc (mặc định `https://iam.hitechcloud.vn/api/v1/sso/oauth2`) |
-
-Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
 
 ## Cài đặt
 
@@ -43,7 +45,65 @@ Gói được build và đính kèm trong từng [GitHub release](https://github
 | Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-id-sdk.git", from: "0.2.1")`, product `HiTechCloudId` |
 | Dart 3.3+ / Flutter | `hitechcloud_id: {git: {url: https://github.com/hitechcloudvn/hitechcloud-id-sdk.git, path: dart, ref: v0.2.1}}` (`dart pub add hitechcloud_id` khi đã lên pub.dev) |
 
-Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
+## Bắt đầu nhanh
+
+**TypeScript**
+
+```ts
+import { Id } from "hitechcloud-id";
+
+const client = new Id();
+const result = await client.discovery.getOpenidConfiguration();
+```
+
+**Python**
+
+```python
+from hitechcloud_id import Id
+
+client = Id()  # đọc HITECHCLOUD_ID_* từ biến môi trường
+result = client.discovery.get_openid_configuration()
+```
+
+**Go**
+
+```go
+client, err := id.NewClient(id.Options{}) // đọc HITECHCLOUD_ID_*
+result, err := client.Discovery.GetOpenidConfiguration(ctx)
+```
+
+**Kotlin**
+
+```kotlin
+val client = Id() // đọc HITECHCLOUD_ID_*
+val result = client.discovery.getOpenidConfiguration() // suspend
+```
+
+**Swift**
+
+```swift
+let client = try Id() // đọc HITECHCLOUD_ID_*
+let result = try await client.discovery.getOpenidConfiguration()
+```
+
+**Dart / Flutter**
+
+```dart
+final client = Id(); // đọc HITECHCLOUD_ID_*
+final result = await client.discovery.getOpenidConfiguration();
+```
+
+Mỗi thư mục ngôn ngữ ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) có README riêng, một ví dụ và bộ kiểm thử.
+
+## Cấu hình
+
+| Biến môi trường | Ý nghĩa |
+|---|---|
+| `HITECHCLOUD_ID_URL` | URL gốc (mặc định `https://iam.hitechcloud.vn/api/v1/sso/oauth2`) |
+
+Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
+
+> Các endpoint token, introspect, revoke và device authorization xác thực client bằng `client_id` (kèm `client_secret` với client bí mật) trong thân form, hoặc chỉ bằng PKCE với client công khai. Không nhận HTTP Basic. `/userinfo` dùng `Authorization: Bearer <access_token>`.
 
 ## Danh sách endpoint
 
@@ -65,11 +125,11 @@ Gọi các đường dẫn khác bằng phương thức `request` chung của cl
 
 ## Lỗi
 
-Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng.
+Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng. Dịch vụ trả lỗi ở dạng `{"error":"<oauth_error_code>","error_description":"…"} (RFC 6749/7591), ví dụ invalid_token, invalid_client, unsupported_grant_type, authorization_pending, slow_down, invalid_client_metadata`.
 
 ## Giới hạn
 
-Giới hạn theo IP từng endpoint (ví dụ /register 10 lượt/60 s); vượt trả 429.
+Mỗi endpoint giới hạn theo IP, ví dụ `/register` 10 lượt trong 60 giây; vượt mức trả `429`.
 
 ## Phát triển
 
@@ -82,3 +142,7 @@ SDK được sinh bởi `hitechcloud-sdk-generator` từ [`sdk-manifest.json`](s
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
