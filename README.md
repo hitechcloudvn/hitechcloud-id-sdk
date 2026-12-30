@@ -125,7 +125,7 @@ Call any other path with the generic `request` method of each client.
 
 ## Errors
 
-HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error":"<oauth_error_code>","error_description":"…"} (RFC 6749/7591), ví dụ invalid_token, invalid_client, unsupported_grant_type, authorization_pending, slow_down, invalid_client_metadata`.
+HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error":"<oauth_error_code>","error_description":"…"}` (RFC 6749/7591), for example `invalid_token`, `invalid_client`, `unsupported_grant_type`, `authorization_pending`, `slow_down` or `invalid_client_metadata`.
 
 ## Limits
 
