@@ -1,31 +1,31 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud ID SDK: Sign in with HiTechCloud ID through OAuth 2.0 and OpenID Connect, from 11 languages"></p>
 
-# HiTechCloud ID (OAuth 2.0 / OpenID Connect) SDK
+# HiTechCloud ID SDK
+
+**English** · [Tiếng Việt](README.vi.md)
+
+Client libraries for HiTechCloud ID, the OAuth 2.0 and OpenID Connect server of the HiTechCloud products. For web apps, command line tools and services that need a signed-in user or a service token. You need a registered client; PKCE with S256 is mandatory for the authorization code flow.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-id-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-id-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="The flows you can use: Authorization code; Service accounts; Device flow; Check and revoke; One API in 11 languages; No key in the client"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Redirect → User agrees → Exchange → Read the profile"></p>
+
+## At a glance
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-id-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-id-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-HiTechCloud ID is the OAuth 2.0 / OpenID Connect provider of the HiTechCloud ecosystem: Authorization Code + PKCE (S256 mandatory), refresh tokens, client credentials (service accounts), device flow, dynamic client registration, userinfo, introspection and revocation.
-
-Official SDKs for **HiTechCloud ID (OAuth 2.0 / OpenID Connect)** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 11 endpoints in 5 groups, all generated from one manifest so every language behaves the same.
-
-| | |
-|---|---|
+| Item | Value |
+| --- | --- |
 | API base URL | `https://iam.hitechcloud.vn/api/v1/sso/oauth2` |
-| Authentication | None (public endpoints) |
+| Authentication | Client ID in the form body, with a secret or PKCE; no key in the SDK client |
 | Portal (keys, settings) | <https://iam.hitechcloud.vn> |
 | Documentation | <https://developers.hitechcloud.vn/hitechcloud-id/tong-quan> |
 | Laravel package | [hitechcloudvn/hitechcloud-id-laravel](https://github.com/hitechcloudvn/hitechcloud-id-laravel) |
-
-## Configuration
-
-| Environment variable | Meaning |
-|---|---|
-| `HITECHCLOUD_ID_URL` | Base URL (default `https://iam.hitechcloud.vn/api/v1/sso/oauth2`) |
-
-Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
-
-> Endpoint token/introspect/revoke/device_authorization xác thực client bằng client_id (+ client_secret cho client bí mật) trong THÂN form (client_secret_post) hoặc none + PKCE cho client công khai; KHÔNG nhận HTTP Basic. /userinfo dùng Authorization: Bearer <access_token>. Có tls_client_auth/self_signed_tls_client_auth qua mtls_endpoint_aliases (host mtls-iam.hitechcloud.vn) — SDK không cần hỗ trợ mặc định.
 
 ## Install
 
@@ -52,7 +52,7 @@ Packages are built and attached to every [GitHub release](https://github.com/hit
 ```ts
 import { Id } from "hitechcloud-id";
 
-const client = new Id({  });
+const client = new Id();
 const result = await client.discovery.getOpenidConfiguration();
 ```
 
@@ -95,6 +95,16 @@ final result = await client.discovery.getOpenidConfiguration();
 
 Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_ID_URL` | Base URL (default `https://iam.hitechcloud.vn/api/v1/sso/oauth2`) |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> The token, introspect, revoke and device authorization endpoints identify the client by `client_id` (plus `client_secret` for confidential clients) in the form body, or by PKCE alone for public clients. HTTP Basic is not accepted. `/userinfo` uses `Authorization: Bearer <access_token>`.
+
 ## Endpoints
 
 | Group | Method | Path | Description |
@@ -116,9 +126,10 @@ Call any other path with the generic `request` method of each client.
 ## Errors
 
 HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error":"<oauth_error_code>","error_description":"…"} (RFC 6749/7591), ví dụ invalid_token, invalid_client, unsupported_grant_type, authorization_pending, slow_down, invalid_client_metadata`.
+
 ## Limits
 
-Per-IP throttles per endpoint (e.g. /register 10 per 60 s); 429 on excess.
+Each endpoint is limited per IP, for example 10 calls to `/register` in 60 seconds; more than that returns `429`.
 
 ## Development
 
@@ -131,3 +142,7 @@ The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`]
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
