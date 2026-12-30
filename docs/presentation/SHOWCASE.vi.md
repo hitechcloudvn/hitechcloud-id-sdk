@@ -14,7 +14,6 @@ Tải về: [PowerPoint](hitechcloud-id-sdk-vi.pptx) · [PDF](hitechcloud-id-sdk
 | --- | --- |
 | Dự án nào cũng tự viết đổi token và làm mới token | Mỗi loại grant một hàm có kiểu, lỗi OAuth cũng có kiểu |
 | Địa chỉ endpoint được chép vào tệp cấu hình | getOpenidConfiguration lấy địa chỉ từ chính máy chủ |
-| Mỗi ngôn ngữ trong công ty lại phải viết một client riêng | Một manifest sinh ra 11 client cùng nhóm hàm, cùng cách hoạt động |
 | Mỗi script xử lý hết giờ và giới hạn tần suất một kiểu | Hết giờ sau 30 giây, thử lại tối đa 3 lần, lỗi có kiểu ở mọi ngôn ngữ |
 
 ## Các luồng dùng được
